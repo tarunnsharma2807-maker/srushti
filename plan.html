@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plan</title>
+<link rel="stylesheet" href="plan.css" />
+</head>
+<script type="module">
+    // Import Firebase modules
+     // Import the functions you need from the SDKs you need
+     import { addDoc, collection, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-analytics.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyAwGhwIcRrruwfH6p6US9V0xHrcVsHPt-s",
+    authDomain: "srushti-d14e7.firebaseapp.com",
+    projectId: "srushti-d14e7",
+    storageBucket: "srushti-d14e7.firebasestorage.app",
+    messagingSenderId: "430145947691",
+    appId: "1:430145947691:web:1bd066e1dcd9399079026e",
+    measurementId: "G-EHGFT4CFMJ"
+  };
+  const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth();
+signInAnonymously(auth)
+  .then(() => console.log("Signed in anonymously"))
+  .catch(err => console.error("Auth error:", err));
+
+ 
+
+window.saveMessage = async function(e) {
+  e.preventDefault();
+  const msg = document.getElementById("messageTextarea").value.trim();
+  if (!msg) return alert("Please write something!");
+  try {
+    await addDoc(collection(db, "messages"), {
+      text: msg,
+      timestamp: serverTimestamp()
+    });
+    setTimeout(() => {
+      window.location.href = "final.html"; // replace with your page
+    }, 100); // 100ms delay
+    alert("Message saved! 💖");
+    document.getElementById("messageTextarea").value = "";
+     
+  } catch (err) {
+    console.error("Firebase Error:", err);
+    alert("Error saving message: " + err.message);
+  }
+    }
+  </script>
+<body>
+
+
+<section class="wrapper">
+  <img src="stars.png" id="stars" alt="">
+  <img src="moon.png" id="moon" alt="">
+  <img src="mountains_behind.png" id="mountains_behind" alt="">
+  <img src="mountains_front.png" id="mountains_front" alt="">
+<h1>Glad you said yes. Now, let's plan...</h1>
+<div class="couple_container">
+<div class="couple"></div>
+</div>
+<div class="envelope-grid">
+
+     <h2>I have thought of a movie night as of now. Is there something in your mind?</h2>
+      <form onsubmit="saveMessage(event)">
+    <textarea id="messageTextarea" placeholder="Type your message here..." required></textarea>
+    <br>
+    <button class="btn" type="submit">Send</button>
+  </form>
+
+
+
+
+</div>
+</section>
+
+<script>
+        let stars = document.getElementById('stars');
+        let moon = document.getElementById('moon');
+        let mountains_behind = document.getElementById('mountains_behind');
+        let mountains_front = document.getElementById('mountains_front');
+        let btn = document.getElementById('btn');
+
+        window.addEventListener('scroll', function(){
+            let value  = window.scrollY;
+            stars.style.left = value*0.25 + 'px';
+            moon.style.top = value*1.25 + 'px';
+            mountains_behind.style.top = value*0.5 + 'px';
+            mountains_front.style.top = value*0 + 'px';
+            text.style.marginRight = value*4 + 'px';
+            text.style.marginTop = value*1.5 + 'px';
+            btn.style.marginTop = value*1.5 + 'px';
+
+        })
+        </script>
+
+
+</body>
+</html>

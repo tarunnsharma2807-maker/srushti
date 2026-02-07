@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section>
+        <img src="stars.png" id="stars" alt="">
+        <img src="moon.png" id="moon" alt="">
+        <img src="mountains_behind.png" id="mountains_behind" alt="">
+        <h2 id="text">Srushtu</h2>
+        <a href="#" id="btn">This is for you.</a>
+        <img src="mountains_front.png" id="mountains_front">
+    </section>
+    <div class="sec" id="sec">
+         <div class="block">
+            <p>
+                I'm usually not great at saying things straight away.
+                
+            </p>
+            <p>
+                I take time.
+            </p>    
+            <p>
+                Sometimes, I redo things in my head more than I should.
+            </p>
+        </div>
+        <div class="block">
+            <p>
+                So, instead of trying to put everything into one message
+            </p>
+            <p>
+                I thought I'd make something
+            </p>
+            <p>
+                and say things my way.
+            </p>
+        </div>
+        <div class="block">
+            <p>I chose this day</p>
+            <p>Since, there is something special today</p>
+            <p>On this date, last month, I had said probably one of the most important words of my life.</p>
+            <p>And, now I want to escalate that further.</p>
+        </div>
+        <div class="block">
+            <p>I want to say that</p>
+            <p>I'll forver be</p>
+            <p>as honest</p>
+            <p>as caring</p>
+            <p>and as available</p>
+            <p>as I am now.</p>
+            <p>Now, you might be thinking that</p>
+            <p>so, he is not going to be like these big words ever!!</p>
+            <p>No, sweetheart</p>
+            <p>I am honest to you</p>
+            <p>I care for you</p>
+            <p>I am always available for you</p>
+            <p>maybe I am just a bit inexpressive</p>
+            <p>and maybe I have to work on that</p>
+            <p>and I won't mind working on that </p>
+            <p>becauase I am doing it for you</p>
+            <p>because I am doing it for us.</p>
+        </div>
+        <div class="block">
+            <p>There is one thing left</p>
+            <p>But it felt better to wait</p>
+            <p>So...keep going</p>
+        </div>
+
+        <a href="openme.html" class="btn">Explore</a>
+        
+    </div>
+
+    <script>
+        let stars = document.getElementById('stars');
+        let moon = document.getElementById('moon');
+        let mountains_behind = document.getElementById('mountains_behind');
+        let mountains_front = document.getElementById('mountains_front');
+        let btn = document.getElementById('btn');
+
+        window.addEventListener('scroll', function(){
+            let value  = window.scrollY;
+            stars.style.left = value*0.25 + 'px';
+            moon.style.top = value*1.25 + 'px';
+            mountains_behind.style.top = value*0.5 + 'px';
+            mountains_front.style.top = value*0 + 'px';
+            text.style.marginRight = value*4 + 'px';
+            text.style.marginTop = value*1.5 + 'px';
+            btn.style.marginTop = value*1.5 + 'px';
+
+        })
+        </script>
+</body>
+</html>
